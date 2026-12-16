@@ -1,0 +1,33 @@
+<Window x:Class="NovaShare.App.Dialogs.UserEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource NovaWindow}" Title="{DynamicResource UserEdit_Title}" Width="480" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <StackPanel Margin="28">
+    <TextBlock Text="{DynamicResource Col_Username}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+    <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsNew}" Margin="0,0,0,12"/>
+    <TextBlock Text="{DynamicResource Col_DisplayName}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+    <TextBox Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12"/>
+    <StackPanel Visibility="{Binding IsNew, Converter={StaticResource Vis}}">
+      <TextBlock Text="{DynamicResource Lbl_Password}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+      <PasswordBox x:Name="Pwd" Margin="0,0,0,12"/>
+    </StackPanel>
+    <TextBlock Text="{DynamicResource Lbl_Role}" Style="{StaticResource Sub}" Margin="0,0,0,6"/>
+    <StackPanel Orientation="Horizontal">
+      <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Role_User}" GroupName="r" IsChecked="{Binding IsAdmin, Converter={StaticResource Not}}"/>
+      <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Role_Administrator}" GroupName="r" IsChecked="{Binding IsAdmin}"/>
+    </StackPanel>
+    <TextBlock Text="{DynamicResource Lbl_Permissions}" Style="{StaticResource Sub}" Margin="0,8,0,4"/>
+    <WrapPanel IsEnabled="{Binding IsAdmin, Converter={StaticResource Not}}">
+      <CheckBox Content="{DynamicResource Perm_Upload}" IsChecked="{Binding CanUpload}"/>
+      <CheckBox Content="{DynamicResource Perm_Download}" IsChecked="{Binding CanDownload}"/>
+      <CheckBox Content="{DynamicResource Perm_Delete}" IsChecked="{Binding CanDelete}"/>
+      <CheckBox Content="{DynamicResource Perm_ManageFiles}" IsChecked="{Binding CanManageFiles}"/>
+    </WrapPanel>
+    <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Lbl_Active}" IsChecked="{Binding IsActive}" Margin="0,12,0,0"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+      <Button Style="{StaticResource GhostButton}" Content="{DynamicResource Btn_Cancel}" IsCancel="True"/>
+      <Button Style="{StaticResource PrimaryButton}" Content="{DynamicResource Btn_Save}" IsDefault="True" Click="Save_Click" Margin="0,0,0,6"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

@@ -1,0 +1,13 @@
+global using System.IO;
+global using System.Collections.ObjectModel;
+global using CommunityToolkit.Mvvm.ComponentModel;
+global using CommunityToolkit.Mvvm.Input;
+global using NovaShare.Core.Models;
+global using NovaShare.Core.Security;
+global using NovaShare.Core.Data;
+global using NovaShare.Core.Services;
+global using NovaShare.Core.Networking;
+global using NovaShare.Core.Online;
+global using NovaShare.App.Localization;
+global using NovaShare.App.Services;
+global using NovaShare.App.Dialogs;

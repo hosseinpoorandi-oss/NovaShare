@@ -1,0 +1,95 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:NovaShare.App.ViewModels"
+                    xmlns:loc="clr-namespace:NovaShare.App.Localization">
+  <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+    <Grid Style="{StaticResource PageRoot}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="8,8,16,16" MaxWidth="760" HorizontalAlignment="Left">
+          <TextBlock Text="{DynamicResource Nav_Settings}" Style="{StaticResource PageTitle}" Margin="0,0,0,16"/>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource Set_Language}" Style="{StaticResource Heading}" Margin="0,0,0,10"/>
+              <WrapPanel>
+                <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Lang_English}" GroupName="lang" IsChecked="{Binding Language, Converter={StaticResource Eq}, ConverterParameter=en}"/>
+                <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Lang_Persian}" GroupName="lang" IsChecked="{Binding Language, Converter={StaticResource Eq}, ConverterParameter=fa}"/>
+              </WrapPanel>
+              <TextBlock Text="{DynamicResource Set_Theme}" Style="{StaticResource Heading}" Margin="0,12,0,10"/>
+              <WrapPanel>
+                <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Set_Theme_Dark}" GroupName="theme" IsChecked="{Binding ThemeName, Converter={StaticResource Eq}, ConverterParameter=Dark}"/>
+                <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Set_Theme_Light}" GroupName="theme" IsChecked="{Binding ThemeName, Converter={StaticResource Eq}, ConverterParameter=Light}"/>
+                <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Set_Theme_System}" GroupName="theme" IsChecked="{Binding ThemeName, Converter={StaticResource Eq}, ConverterParameter=System}"/>
+              </WrapPanel>
+              <TextBlock Text="{DynamicResource Set_Accent}" Style="{StaticResource Heading}" Margin="0,12,0,10"/>
+              <WrapPanel>
+                <RadioButton Style="{StaticResource Swatch}" Background="{StaticResource SwatchAurora}" ToolTip="Aurora" GroupName="accent" IsChecked="{Binding AccentName, Converter={StaticResource Eq}, ConverterParameter=Aurora}"/>
+                <RadioButton Style="{StaticResource Swatch}" Background="{StaticResource SwatchOcean}" ToolTip="Ocean" GroupName="accent" IsChecked="{Binding AccentName, Converter={StaticResource Eq}, ConverterParameter=Ocean}"/>
+                <RadioButton Style="{StaticResource Swatch}" Background="{StaticResource SwatchViolet}" ToolTip="Violet" GroupName="accent" IsChecked="{Binding AccentName, Converter={StaticResource Eq}, ConverterParameter=Violet}"/>
+                <RadioButton Style="{StaticResource Swatch}" Background="{StaticResource SwatchEmerald}" ToolTip="Emerald" GroupName="accent" IsChecked="{Binding AccentName, Converter={StaticResource Eq}, ConverterParameter=Emerald}"/>
+                <RadioButton Style="{StaticResource Swatch}" Background="{StaticResource SwatchSunset}" ToolTip="Sunset" GroupName="accent" IsChecked="{Binding AccentName, Converter={StaticResource Eq}, ConverterParameter=Sunset}"/>
+              </WrapPanel>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+            <StackPanel>
+              <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Set_Startup}" IsChecked="{Binding StartWithWindows}" Margin="0,0,0,14"/>
+              <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Set_Notifications}" IsChecked="{Binding Notifications}" Margin="0,0,0,14"/>
+              <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Set_AnimatedBg}" IsChecked="{Binding AnimatedBackground}" Margin="0,0,0,14"/>
+              <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Set_AutoRefresh}" IsChecked="{Binding AutoRefresh}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource Set_Idle}" Style="{StaticResource Heading}" Margin="0,0,0,10"/>
+              <WrapPanel Margin="0,0,0,12">
+                <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Idle_Off}" GroupName="idle" IsChecked="{Binding IdleMinutes, Converter={StaticResource Eq}, ConverterParameter=0}"/>
+                <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Idle_5}" GroupName="idle" IsChecked="{Binding IdleMinutes, Converter={StaticResource Eq}, ConverterParameter=5}"/>
+                <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Idle_10}" GroupName="idle" IsChecked="{Binding IdleMinutes, Converter={StaticResource Eq}, ConverterParameter=10}"/>
+                <RadioButton Style="{StaticResource Segment}" Content="{DynamicResource Idle_30}" GroupName="idle" IsChecked="{Binding IdleMinutes, Converter={StaticResource Eq}, ConverterParameter=30}"/>
+              </WrapPanel>
+              <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Set_AllowScreenView}" IsChecked="{Binding AllowScreenView}" Margin="0,0,0,12"/>
+              <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Set_RequireApproval}" IsChecked="{Binding RequireApproval}" Margin="0,0,0,12"/>
+              <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Set_ConfirmEach}" IsChecked="{Binding ConfirmEveryFile}" Margin="0,0,0,14"/>
+              <TextBlock Text="{DynamicResource Set_Trusted}" Style="{StaticResource Sub}" Margin="0,0,0,6"/>
+              <TextBlock Text="{DynamicResource Trust_None}" Style="{StaticResource Sub}" FontSize="12" Visibility="{Binding HasTrusted, Converter={StaticResource Vis}, ConverterParameter=!}"/>
+              <ItemsControl ItemsSource="{Binding TrustedItems}">
+                <ItemsControl.ItemTemplate><DataTemplate>
+                  <DockPanel Margin="0,0,0,6">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="{DynamicResource Btn_Forget}" Padding="10,4" Margin="10,0,0,0"
+                            Command="{Binding DataContext.ForgetCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"/>
+                    <TextBlock VerticalAlignment="Center"><Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="  ·  "/><Run Text="{Binding State, Mode=OneWay, Converter={StaticResource Loc}, ConverterParameter=Trust_}"/></TextBlock>
+                  </DockPanel>
+                </DataTemplate></ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+            <StackPanel>
+              <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Set_Online}" IsChecked="{Binding OnlineEnabled}" Margin="0,0,0,10"/>
+              <TextBlock Text="{DynamicResource Set_OnlineHint}" Style="{StaticResource Sub}" FontSize="12" Margin="0,0,0,12"/>
+              <TextBlock Text="{DynamicResource Set_OnlineUrl}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Tag="&#xE701;" Content="{DynamicResource Btn_TestServer}" Command="{Binding TestServerCommand}" Margin="8,0,0,0"/>
+                <TextBox Text="{Binding OnlineServerUrl, UpdateSourceTrigger=LostFocus}"/>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource Set_Storage}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+              <DockPanel Margin="0,0,0,14">
+                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="{DynamicResource Btn_Browse}" Command="{Binding BrowseCommand}" Margin="8,0,0,0"/>
+                <TextBox Text="{Binding StorageLocation, UpdateSourceTrigger=LostFocus}"/>
+              </DockPanel>
+              <TextBlock Text="{DynamicResource Set_SystemName}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+              <TextBox Text="{Binding SystemName, UpdateSourceTrigger=LostFocus}" Margin="0,0,0,14"/>
+              <TextBlock Text="{DynamicResource Set_NetworkKey}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+              <TextBox Text="{Binding NetworkKey, UpdateSourceTrigger=LostFocus}"/>
+              <TextBlock Text="{DynamicResource Set_NetworkKeyHint}" Style="{StaticResource Sub}" FontSize="11" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </DataTemplate>
+</ResourceDictionary>

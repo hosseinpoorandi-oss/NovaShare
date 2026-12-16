@@ -1,0 +1,57 @@
+<Window x:Class="NovaShare.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource NovaWindow}" Title="NovaShare" AllowDrop="True" DragOver="Window_DragOver" Drop="Window_Drop" Width="1280" Height="800" MinWidth="1060" MinHeight="660"
+        WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <Storyboard x:Key="OrbsAnim" RepeatBehavior="Forever" AutoReverse="True">
+        <DoubleAnimation Storyboard.TargetName="Orb1" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="120" Duration="0:0:14"/>
+        <DoubleAnimation Storyboard.TargetName="Orb1" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="80" Duration="0:0:11"/>
+        <DoubleAnimation Storyboard.TargetName="Orb2" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="-140" Duration="0:0:16"/>
+        <DoubleAnimation Storyboard.TargetName="Orb2" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-90" Duration="0:0:13"/>
+        <DoubleAnimation Storyboard.TargetName="Orb3" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="-120" Duration="0:0:12"/>
+        <DoubleAnimation Storyboard.TargetName="Orb3" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="120" Duration="0:0:15"/>
+      </Storyboard>
+  </Window.Resources>
+  <Grid>
+    <!-- decorative glass orbs -->
+    <Grid IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Width="520" Height="520" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-140,-180,0,0" Fill="#553B82F6" x:Name="Orb1"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform><Ellipse.Effect><BlurEffect Radius="120"/></Ellipse.Effect></Ellipse>
+      <Ellipse Width="460" Height="460" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-120,-160" Fill="#558B5CF6" x:Name="Orb2"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform><Ellipse.Effect><BlurEffect Radius="120"/></Ellipse.Effect></Ellipse>
+      <Ellipse Width="340" Height="340" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-100,200,0" Fill="#4406B6D4" x:Name="Orb3"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform><Ellipse.Effect><BlurEffect Radius="110"/></Ellipse.Effect></Ellipse>
+    </Grid>
+    <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="248"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Card}" Margin="12" CornerRadius="20" Padding="14">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,4,0,22">
+            <Image Source="/Assets/logo.png" Width="38" Height="38"/>
+            <TextBlock Text="NovaShare" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom">
+            <Border Background="{DynamicResource InputBrush}" CornerRadius="12" Padding="12,10" Margin="0,0,0,8">
+              <StackPanel>
+                <TextBlock Text="{Binding UserName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding RoleKey, Converter={StaticResource Loc}, ConverterParameter=Role_}" Style="{StaticResource Sub}" FontSize="11"/>
+              </StackPanel>
+            </Border>
+            <Button Style="{StaticResource GhostButton}" Content="{DynamicResource Nav_Logout}" Command="{Binding LogoutCommand}" Margin="0"/>
+          </StackPanel>
+          <StackPanel>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE80F;" Content="{DynamicResource Nav_Dashboard}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=Dashboard}"/>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE7F4;" Content="{DynamicResource Nav_Systems}" Visibility="{Binding IsAdmin, Converter={StaticResource Vis}}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=Systems}"/>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE8B7;" Content="{DynamicResource Nav_Files}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=Files}"/>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE8BD;" Content="{DynamicResource Nav_Messages}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=Messages}"/>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE716;" Content="{DynamicResource Nav_Users}" Visibility="{Binding CanManageUsers, Converter={StaticResource Vis}}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=Users}"/>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE81C;" Content="{DynamicResource Nav_Activities}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=Activities}"/>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE7B3;" Content="{DynamicResource Nav_RemoteDesktop}" Visibility="{Binding IsAdmin, Converter={StaticResource Vis}}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=RemoteDesktop}"/>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE9D9;" Content="{DynamicResource Nav_Diagnostics}" Visibility="{Binding IsAdmin, Converter={StaticResource Vis}}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=Diagnostics}"/>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE713;" Content="{DynamicResource Nav_Settings}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=Settings}"/>
+            <RadioButton Style="{StaticResource NavButton}" GroupName="nav" Tag="&#xE943;" Content="{DynamicResource Nav_Developer}" IsChecked="{Binding CurrentKey, Converter={StaticResource Eq}, ConverterParameter=Developer}"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" Margin="4,16,8,8"/>
+    </Grid>
+  </Grid>
+</Window>

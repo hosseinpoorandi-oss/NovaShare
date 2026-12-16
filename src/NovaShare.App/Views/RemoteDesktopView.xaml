@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:NovaShare.App.ViewModels">
+  <DataTemplate DataType="{x:Type vm:RemoteDesktopViewModel}">
+    <Grid Style="{StaticResource PageRoot}" Margin="8,8,16,16">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <TextBlock Text="{DynamicResource Nav_RemoteDesktop}" Style="{StaticResource PageTitle}" Margin="0,0,0,6"/>
+      <TextBlock Grid.Row="0" Text="{DynamicResource RD_Hint}" Style="{StaticResource Sub}" Margin="0,38,0,14" TextWrapping="Wrap"/>
+      <Grid Grid.Row="1">
+        <TextBlock Text="{DynamicResource RD_NoDevices}" Style="{StaticResource Sub}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0"
+                   Visibility="{Binding HasDevices, Converter={StaticResource Vis}, ConverterParameter=!}"/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ItemsControl ItemsSource="{Binding Devices}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Style="{StaticResource HoverCard}" Width="260" Margin="0,0,14,14">
+                  <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                      <Ellipse DockPanel.Dock="Left" Width="10" Height="10" Fill="{DynamicResource SuccessBrush}" Margin="0,0,10,0"/>
+                      <TextBlock Text="{Binding Device.DisplayName}" Style="{StaticResource Heading}" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,14"><Run Text="{Binding Device.ComputerName, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding Device.OperatingSystem, Mode=OneWay}"/></TextBlock>
+                    <Button Style="{StaticResource PrimaryButton}" Tag="&#xE7B3;" Content="{DynamicResource RD_ViewButton}" Margin="0"
+                            Command="{Binding DataContext.ViewCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"/>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+  </DataTemplate>
+</ResourceDictionary>

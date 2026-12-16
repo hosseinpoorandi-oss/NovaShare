@@ -1,0 +1,23 @@
+<Window x:Class="NovaShare.App.Dialogs.ApprovalWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource NovaWindow}" Title="{DynamicResource Appr_Title}" Width="520" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Topmost="True">
+  <StackPanel Margin="28">
+    <DockPanel Margin="0,0,0,16">
+      <Border DockPanel.Dock="Left" Width="52" Height="52" CornerRadius="16" Background="{DynamicResource AccentBrush}" Margin="0,0,16,0">
+        <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <TextBlock Text="{DynamicResource Appr_Title}" Style="{StaticResource PageTitle}" FontSize="22" VerticalAlignment="Center"/>
+    </DockPanel>
+    <TextBlock x:Name="MessageText" TextWrapping="Wrap" FontSize="15" Margin="0,0,0,8"/>
+    <TextBlock x:Name="DeviceText" Style="{StaticResource Sub}" Margin="0,0,0,6"/>
+    <TextBlock Text="{DynamicResource Appr_Hint}" Style="{StaticResource Sub}" FontSize="12" Margin="0,0,0,20"/>
+    <Button Style="{StaticResource PrimaryButton}" Tag="&#xE73E;" Content="{DynamicResource Btn_Accept}" Click="Accept_Click" Margin="0,0,0,8" Padding="16,11"/>
+    <Button Style="{StaticResource GhostButton}" Tag="&#xE734;" Content="{DynamicResource Btn_AcceptTrust}" Click="Trust_Click" Margin="0,0,0,8" Padding="16,11"/>
+    <UniformGrid Rows="1">
+      <Button Style="{StaticResource GhostButton}" Content="{DynamicResource Btn_Decline}" Click="Decline_Click" IsCancel="True" Margin="0,0,6,0"/>
+      <Button Style="{StaticResource DangerButton}" Content="{DynamicResource Btn_BlockDevice}" Click="Block_Click" Margin="6,0,0,0"/>
+    </UniformGrid>
+  </StackPanel>
+</Window>

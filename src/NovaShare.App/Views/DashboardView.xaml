@@ -1,0 +1,137 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:NovaShare.App.ViewModels"
+                    xmlns:loc="clr-namespace:NovaShare.App.Localization">
+  <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+    <Grid Style="{StaticResource PageRoot}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="8,8,16,16">
+          <!-- hero -->
+          <Border CornerRadius="20" Padding="28,24" Margin="0,0,0,18" Background="{DynamicResource AccentBrush}">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Tag="&#xE898;" Content="{DynamicResource Dash_SendFiles}" Command="{Binding SendFilesCommand}"
+                      IsEnabled="{Binding CanUpload}" VerticalAlignment="Center" Margin="16,0,0,0" Padding="22,12" Background="#33FFFFFF" Foreground="White" BorderBrush="#55FFFFFF"/>
+              <StackPanel>
+                <TextBlock FontSize="14" Foreground="#E6FFFFFF" Text="{DynamicResource Dash_Welcome}"/>
+                <TextBlock Text="{Binding WelcomeName}" FontSize="32" FontWeight="Bold" Foreground="White" Margin="0,2,0,4" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{DynamicResource Dash_Subtitle}" FontSize="13" Foreground="#CCFFFFFF"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+
+          <!-- stat cards -->
+          <ItemsControl ItemsSource="{Binding Stats}" Margin="0,0,0,18">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Style="{StaticResource HoverCard}" Margin="0,0,14,0">
+                  <DockPanel>
+                    <Border DockPanel.Dock="Left" Width="50" Height="50" CornerRadius="15" Margin="0,0,14,0">
+                      <Border.Style><Style TargetType="Border">
+                        <Setter Property="Background" Value="{StaticResource GradMix}"/>
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Accent}" Value="Blue"><Setter Property="Background" Value="{StaticResource GradBlue}"/></DataTrigger>
+                          <DataTrigger Binding="{Binding Accent}" Value="Purple"><Setter Property="Background" Value="{StaticResource GradPurple}"/></DataTrigger>
+                          <DataTrigger Binding="{Binding Accent}" Value="Cyan"><Setter Property="Background" Value="{StaticResource GradCyan}"/></DataTrigger>
+                        </Style.Triggers>
+                      </Style></Border.Style>
+                      <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource IconFont}" FontSize="22" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Value}" FontSize="30" FontWeight="Bold"/>
+                      <TextBlock Text="{Binding LabelKey, Converter={StaticResource Loc}}" Style="{StaticResource Sub}" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- last 7 days chart -->
+          <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource Dash_Last7}" Style="{StaticResource Heading}" Margin="0,0,0,12"/>
+              <ItemsControl ItemsSource="{Binding Last7}" Height="165">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                      <TextBlock Text="{Binding Count}" HorizontalAlignment="Center" Style="{StaticResource Sub}" FontSize="12"/>
+                      <Border Width="36" Height="{Binding Height}" CornerRadius="9,9,3,3" Background="{DynamicResource AccentBrush}" Margin="0,4,0,6"/>
+                      <TextBlock Text="{Binding Label}" HorizontalAlignment="Center" Style="{StaticResource Sub}" FontSize="11"/>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <!-- recent activity -->
+            <Border Style="{StaticResource Card}" Margin="0,0,14,0" VerticalAlignment="Top">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Dash_Recent}" Style="{StaticResource Heading}" Margin="0,0,0,14"/>
+                <TextBlock Text="{DynamicResource Dash_NoActivity}" Style="{StaticResource Sub}" Visibility="{Binding HasActivity, Converter={StaticResource Vis}, ConverterParameter=!}"/>
+                <ItemsControl ItemsSource="{Binding Recent}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="104"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Border VerticalAlignment="Top" HorizontalAlignment="Left">
+                          <Border.Style><Style TargetType="Border" BasedOn="{StaticResource Pill}">
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding Type}" Value="Error"><Setter Property="Background" Value="#44EF4444"/></DataTrigger>
+                              <DataTrigger Binding="{Binding Type}" Value="Receive"><Setter Property="Background" Value="#4422C55E"/></DataTrigger>
+                              <DataTrigger Binding="{Binding Type}" Value="Upload"><Setter Property="Background" Value="#443B82F6"/></DataTrigger>
+                              <DataTrigger Binding="{Binding Type}" Value="Login"><Setter Property="Background" Value="#4406B6D4"/></DataTrigger>
+                            </Style.Triggers>
+                          </Style></Border.Style>
+                          <TextBlock Text="{Binding Type, Converter={StaticResource Loc}, ConverterParameter=Act_}" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="10,0">
+                          <TextBlock Text="{Binding Message}" TextTrimming="CharacterEllipsis"/>
+                          <TextBlock Text="{Binding Username}" Style="{StaticResource Sub}" FontSize="11"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Text="{Binding Timestamp, StringFormat='{}{0:MM-dd HH:mm}'}" Style="{StaticResource Sub}" FontSize="11"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="1">
+              <!-- storage -->
+              <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                  <TextBlock Text="{DynamicResource Dash_Storage}" Style="{StaticResource Heading}" Margin="0,0,0,12"/>
+                  <TextBlock Text="{Binding StoragePercent, StringFormat='{}{0:0.#}%'}" FontSize="30" FontWeight="Bold"/>
+                  <ProgressBar Value="{Binding StoragePercent}" Height="12" Margin="0,10,0,10"/>
+                  <TextBlock Text="{Binding StorageText}" Style="{StaticResource Sub}"/>
+                </StackPanel>
+              </Border>
+              <!-- devices online -->
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <TextBlock Text="{DynamicResource Dash_OnlineNow}" Style="{StaticResource Heading}" Margin="0,0,0,12"/>
+                  <TextBlock Text="{DynamicResource Dash_NoPeers}" Style="{StaticResource Sub}" Visibility="{Binding HasPeers, Converter={StaticResource Vis}, ConverterParameter=!}" Margin="0,0,0,8"/>
+                  <ItemsControl ItemsSource="{Binding OnlineDevices}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <DockPanel Margin="0,0,0,8">
+                          <Ellipse DockPanel.Dock="Left" Width="9" Height="9" Fill="{DynamicResource SuccessBrush}" Margin="0,0,10,0"/>
+                          <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis"/>
+                        </DockPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </DataTemplate>
+</ResourceDictionary>

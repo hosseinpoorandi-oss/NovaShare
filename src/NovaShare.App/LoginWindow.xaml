@@ -1,0 +1,107 @@
+<Window x:Class="NovaShare.App.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource NovaWindow}" Title="NovaShare" Width="1020" Height="680" MinHeight="640" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="420"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+    <!-- brand panel -->
+    <Border Background="{DynamicResource AccentBrush}" ClipToBounds="True">
+      <Grid>
+        <Ellipse Width="360" Height="360" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-120,-120,0" Fill="#26FFFFFF"/>
+        <Ellipse Width="300" Height="300" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-110,0,0,-110" Fill="#1FFFFFFF"/>
+        <StackPanel VerticalAlignment="Center" Margin="44,0">
+          <Border Width="84" Height="84" CornerRadius="24" Background="#33FFFFFF" HorizontalAlignment="Left">
+            <Image Source="/Assets/logo.png" Width="60" Height="60"/>
+          </Border>
+          <TextBlock Text="NovaShare" FontSize="40" FontWeight="Bold" Foreground="White" Margin="0,22,0,6"/>
+          <TextBlock Text="{DynamicResource Brand_Tagline}" FontSize="16" Foreground="#E6FFFFFF" TextWrapping="Wrap"/>
+          <StackPanel Margin="0,36,0,0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,14"><TextBlock Text="&#xE701;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="White" Width="32"/><TextBlock Text="{DynamicResource Feat_1}" Foreground="White" FontSize="14"/></StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,14"><TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="White" Width="32"/><TextBlock Text="{DynamicResource Feat_2}" Foreground="White" FontSize="14"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE716;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="White" Width="32"/><TextBlock Text="{DynamicResource Feat_3}" Foreground="White" FontSize="14" TextWrapping="Wrap" MaxWidth="290"/></StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- form panel -->
+    <Grid Grid.Column="1" Margin="56,28,56,28">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <WrapPanel HorizontalAlignment="Right">
+        <RadioButton Style="{StaticResource Segment}" Content="EN" GroupName="l" IsChecked="{Binding Language, Converter={StaticResource Eq}, ConverterParameter=en}" Margin="0,0,6,0"/>
+        <RadioButton Style="{StaticResource Segment}" Content="فارسی" GroupName="l" IsChecked="{Binding Language, Converter={StaticResource Eq}, ConverterParameter=fa}" Margin="0"/>
+      </WrapPanel>
+
+      <!-- Step 1: two choices -->
+      <StackPanel Grid.Row="1" VerticalAlignment="Center" Visibility="{Binding IsChoose, Converter={StaticResource Vis}}">
+        <TextBlock Text="{DynamicResource Welcome_Choose_Title}" Style="{StaticResource PageTitle}" FontSize="30"/>
+        <TextBlock Text="{DynamicResource Welcome_Choose_Sub}" Style="{StaticResource Sub}" Margin="0,6,0,26"/>
+        <Button Style="{StaticResource ChoiceCard}" Command="{Binding ChooseSignInCommand}" Margin="0,0,0,16">
+          <DockPanel>
+            <Border DockPanel.Dock="Left" Width="56" Height="56" CornerRadius="16" Background="{StaticResource GradBlue}" Margin="0,0,18,0">
+              <TextBlock Text="&#xE77B;" FontFamily="{StaticResource IconFont}" FontSize="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="{DynamicResource Choice_SignIn_Title}" Style="{StaticResource Heading}" FontSize="17"/>
+              <TextBlock Text="{DynamicResource Choice_SignIn_Sub}" Style="{StaticResource Sub}" Margin="0,3,0,0"/>
+            </StackPanel>
+          </DockPanel>
+        </Button>
+        <Button Style="{StaticResource ChoiceCard}" Command="{Binding ChooseSetupCommand}">
+          <DockPanel>
+            <Border DockPanel.Dock="Left" Width="56" Height="56" CornerRadius="16" Background="{StaticResource GradPurple}" Margin="0,0,18,0">
+              <TextBlock Text="&#xE710;" FontFamily="{StaticResource IconFont}" FontSize="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="{DynamicResource Choice_Setup_Title}" Style="{StaticResource Heading}" FontSize="17"/>
+              <TextBlock Text="{DynamicResource Choice_Setup_Sub}" Style="{StaticResource Sub}" Margin="0,3,0,0"/>
+            </StackPanel>
+          </DockPanel>
+        </Button>
+      </StackPanel>
+
+      <!-- Step 2: form -->
+      <ScrollViewer Grid.Row="1" VerticalAlignment="Center" VerticalScrollBarVisibility="Auto" Visibility="{Binding ShowForm, Converter={StaticResource Vis}}">
+        <StackPanel Margin="0,0,6,0">
+          <Button Style="{StaticResource GhostButton}" Tag="&#xE72B;" Content="{DynamicResource Btn_Back}" Command="{Binding BackCommand}" HorizontalAlignment="Left"
+                  Visibility="{Binding ShowBack, Converter={StaticResource Vis}}" Margin="0,0,0,14"/>
+          <Grid>
+            <TextBlock Text="{DynamicResource Login_Title}" Style="{StaticResource PageTitle}" FontSize="30" Visibility="{Binding IsSetup, Converter={StaticResource Vis}, ConverterParameter=!}"/>
+            <TextBlock Text="{DynamicResource Setup_Title}" Style="{StaticResource PageTitle}" FontSize="30" Visibility="{Binding IsSetup, Converter={StaticResource Vis}}"/>
+          </Grid>
+          <Grid Margin="0,6,0,22">
+            <TextBlock Text="{DynamicResource Login_Sub}" Style="{StaticResource Sub}" Visibility="{Binding IsSetup, Converter={StaticResource Vis}, ConverterParameter=!}"/>
+            <TextBlock Text="{DynamicResource Setup_Hint}" Style="{StaticResource Sub}" Visibility="{Binding IsSetup, Converter={StaticResource Vis}}"/>
+          </Grid>
+          <TextBlock Text="{DynamicResource Login_Username}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+          <TextBox x:Name="UserBox" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12"/>
+          <TextBlock Text="{DynamicResource Login_Password}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+          <PasswordBox x:Name="PassBox" Margin="0,0,0,12"/>
+          <CheckBox Style="{StaticResource Toggle}" Content="{DynamicResource Login_Remember}" IsChecked="{Binding RememberMe}" Margin="0,0,0,14"/>
+          <StackPanel Visibility="{Binding IsSetup, Converter={StaticResource Vis}}">
+            <TextBlock Text="{DynamicResource Login_Confirm}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+            <PasswordBox x:Name="ConfirmBox" Margin="0,0,0,12"/>
+          </StackPanel>
+          <TextBlock Text="{DynamicResource Login_NetworkKey}" Style="{StaticResource Sub}" Margin="0,0,0,4"
+                     Visibility="{Binding IsSignIn, Converter={StaticResource Vis}}"/>
+          <TextBlock Text="{DynamicResource Login_NetworkKeySetup}" Style="{StaticResource Sub}" Margin="0,0,0,4"
+                     Visibility="{Binding IsSetup, Converter={StaticResource Vis}}"/>
+          <TextBox Text="{Binding NetworkKey, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12"
+                   Visibility="{Binding ShowNetworkKey, Converter={StaticResource Vis}}"/>
+          <TextBlock Text="{Binding Error}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+          <TextBlock Text="{DynamicResource Login_Connecting}" Style="{StaticResource Sub}" Margin="0,0,0,10"
+                     Visibility="{Binding IsBusy, Converter={StaticResource Vis}}"/>
+          <Button Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Submit_Click" Padding="16,12" Margin="0"
+                  IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}">
+            <Grid>
+              <TextBlock Text="{DynamicResource Login_Button}" Visibility="{Binding IsSetup, Converter={StaticResource Vis}, ConverterParameter=!}"/>
+              <TextBlock Text="{DynamicResource Setup_Button}" Visibility="{Binding IsSetup, Converter={StaticResource Vis}}"/>
+            </Grid>
+          </Button>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>

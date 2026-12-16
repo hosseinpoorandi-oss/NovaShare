@@ -1,0 +1,16 @@
+<Window x:Class="NovaShare.App.Dialogs.ScreenBannerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False"
+        Topmost="True" ResizeMode="NoResize" SizeToContent="Height" Width="560"
+        WindowStartupLocation="Manual">
+  <Border Background="#E6B91C1C" CornerRadius="0,0,14,14" Padding="18,10">
+    <DockPanel>
+      <Button DockPanel.Dock="Right" Content="{DynamicResource RD_StopSharing}" Click="Stop_Click" Margin="14,0,0,0"
+              Background="White" Foreground="#B91C1C" Padding="12,6" BorderThickness="0">
+        <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="8"/></Style></Button.Resources>
+      </Button>
+      <TextBlock x:Name="Text" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+    </DockPanel>
+  </Border>
+</Window>

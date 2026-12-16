@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <LinearGradientBrush x:Key="AccentBrush" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#2563EB" Offset="0"/><GradientStop Color="#0EA5E9" Offset="0.6"/><GradientStop Color="#22D3EE" Offset="1"/>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="AccentSolidBrush" Color="#0EA5E9"/>
+  <SolidColorBrush x:Key="SelectedBrush" Color="#400EA5E9"/>
+</ResourceDictionary>

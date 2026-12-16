@@ -1,0 +1,77 @@
+<Window x:Class="NovaShare.App.Dialogs.SendFileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource NovaWindow}" Title="{DynamicResource Send_Title}" Width="580" Height="760" MinHeight="620"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" AllowDrop="True" DragOver="Window_DragOver" Drop="Window_Drop">
+  <Grid Margin="26">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <TextBlock Text="{DynamicResource Send_Targets}" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
+    <Border Grid.Row="1" Style="{StaticResource Card}" Padding="10" MinHeight="120">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl ItemsSource="{Binding Targets}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding IsSelected}" Margin="4,6,4,6">
+                <DockPanel>
+                  <Ellipse DockPanel.Dock="Left" Width="10" Height="10" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <Ellipse.Style><Style TargetType="Ellipse">
+                      <Setter Property="Fill" Value="{DynamicResource SubTextBrush}"/>
+                      <Style.Triggers><DataTrigger Binding="{Binding Device.IsOnline}" Value="True"><Setter Property="Fill" Value="{DynamicResource SuccessBrush}"/></DataTrigger></Style.Triggers>
+                    </Style></Ellipse.Style>
+                  </Ellipse>
+                  <StackPanel>
+                    <TextBlock Text="{Binding Device.DisplayName}" FontWeight="SemiBold"/>
+                    <TextBlock Style="{StaticResource Sub}"><Run Text="{Binding Device.Route, Mode=OneWay, Converter={StaticResource Loc}, ConverterParameter=Route_}" FontWeight="SemiBold"/><Run Text="  ·  "/><Run Text="{Binding Device.OperatingSystem, Mode=OneWay}"/></TextBlock>
+                  </StackPanel>
+                </DockPanel>
+              </CheckBox>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Border>
+    <DockPanel Grid.Row="2" Margin="0,18,0,8">
+      <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="{DynamicResource Btn_Browse}" Command="{Binding BrowseCommand}" Margin="0"/>
+      <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="{DynamicResource Send_Folder}" Command="{Binding BrowseFolderCommand}" Margin="0,0,8,0"/>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="{DynamicResource Send_Files}" Style="{StaticResource Heading}"/>
+        <TextBlock Text="{DynamicResource Send_DropHint}" Style="{StaticResource Sub}" FontSize="11"/>
+      </StackPanel>
+    </DockPanel>
+    <Border Grid.Row="3" Style="{StaticResource Card}" Padding="6" MinHeight="90">
+      <ListBox ItemsSource="{Binding Paths}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="8,4" Margin="8,0,0,0" FontFamily="{StaticResource IconFont}" Content="&#xE711;"
+                      Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}"/>
+              <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+    <StackPanel Grid.Row="4" Margin="0,18,0,0">
+      <TextBlock Text="{DynamicResource Send_Receiver}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+      <TextBox Text="{Binding Receiver, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12"/>
+      <TextBlock Text="{DynamicResource Send_Note}" Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+      <TextBox Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="70" VerticalContentAlignment="Top"/>
+    </StackPanel>
+    <StackPanel Grid.Row="5" Margin="0,16,0,0">
+      <TextBlock Text="{DynamicResource Send_LocalWarning}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" Margin="0,0,0,8"
+                 Visibility="{Binding IsLocalSelected, Converter={StaticResource Vis}}"/>
+      <TextBlock Text="{DynamicResource Send_OfflineHint}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,0,0,8"
+                 Visibility="{Binding HasOfflineSelected, Converter={StaticResource Vis}}"/>
+      <ProgressBar Value="{Binding Progress}" Visibility="{Binding IsBusy, Converter={StaticResource Vis}}"/>
+      <TextBlock Text="{Binding SpeedText}" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+      <TextBlock Text="{Binding Status}" Style="{StaticResource Sub}" Margin="0,4,0,0" Foreground="{DynamicResource DangerBrush}"/>
+    </StackPanel>
+    <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+      <Button Style="{StaticResource GhostButton}" Content="{DynamicResource Btn_Cancel}" Command="{Binding CancelCommand}"/>
+      <Button Style="{StaticResource PrimaryButton}" Content="{DynamicResource Send_Start}" Command="{Binding SendCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}" Margin="0,0,0,6"/>
+    </StackPanel>
+  </Grid>
+</Window>

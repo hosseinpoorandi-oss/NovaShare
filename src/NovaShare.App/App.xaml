@@ -1,0 +1,25 @@
+<Application x:Class="NovaShare.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Themes/Theme.Dark.xaml"/>
+        <ResourceDictionary Source="Themes/Accent.Aurora.xaml"/>
+        <ResourceDictionary Source="Localization/Strings.en.xaml"/>
+        <ResourceDictionary Source="Themes/Converters.xaml"/>
+        <ResourceDictionary Source="Themes/Controls.xaml"/>
+        <ResourceDictionary Source="Views/DashboardView.xaml"/>
+        <ResourceDictionary Source="Views/SystemsView.xaml"/>
+        <ResourceDictionary Source="Views/FilesView.xaml"/>
+        <ResourceDictionary Source="Views/MessagesView.xaml"/>
+        <ResourceDictionary Source="Views/RemoteDesktopView.xaml"/>
+        <ResourceDictionary Source="Views/DiagnosticsView.xaml"/>
+        <ResourceDictionary Source="Views/UsersView.xaml"/>
+        <ResourceDictionary Source="Views/ActivitiesView.xaml"/>
+        <ResourceDictionary Source="Views/SettingsView.xaml"/>
+        <ResourceDictionary Source="Views/DeveloperView.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
